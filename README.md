@@ -1,16 +1,18 @@
-# GalaxyPiB for Kiwi Browser
+# GalaxyPiB Android Companion
 
-Android companion + Kiwi extension for https://galaxy.mobstudio.ru/web/.
+Standalone Android companion app for use alongside Kiwi Browser on:
+https://galaxy.mobstudio.ru/web/
 
-## Project layout
-- `kiwi-extension/manifest.json` — Chromium extension metadata.
-- `kiwi-extension/content.js` — injects the original GalaxyPiB script into the page at document start.
-- `kiwi-extension/galaxypib.js` — reserved for the exact, unmodified source file supplied by the project owner.
-- `android-companion/` — Android companion app (planned; overlay-to-extension bridge must be validated on the target Kiwi build).
+## Goal
+- Preserve the original GalaxyPiB JavaScript source unchanged.
+- Provide the original-style GalaxyPiB floating control panel in a separate Android APK.
+- Launch or return to Kiwi Browser and keep the companion panel available as an Android overlay.
 
-## Important
-The original script is intentionally not rewritten. Add the exact `galaxypib(5).js` source as `kiwi-extension/galaxypib.js` before testing. The extension cannot control another app's JavaScript console directly. The injected script runs in the game page; Android overlay controls require a separately validated communication mechanism.
+## Technical boundary
+A standalone Android app cannot directly access or execute JavaScript inside another app's browser tab. The APK-to-Kiwi command channel must be designed and tested before claiming that Start/Stop/settings control the page. No browser extension is part of this project.
 
-Target: `https://galaxy.mobstudio.ru/web/*`.
+## Source
+The original `galaxypib(5).js` must be included byte-for-byte as an app asset after its owner-provided file is added to this repository. Do not modify its game logic or license checks.
 
+## Security
 Do not commit license keys, passwords, signing keys, or other secrets.
