@@ -1,18 +1,24 @@
-# GalaxyPiB Android Companion
+# Galaxy Companion
 
-Standalone Android companion app for use alongside Kiwi Browser on:
-https://galaxy.mobstudio.ru/web/
+Standalone Android companion app for Kiwi Browser and Galaxy Web.
 
-## Goal
-- Preserve the original GalaxyPiB JavaScript source unchanged.
-- Provide the original-style GalaxyPiB floating control panel in a separate Android APK.
-- Launch or return to Kiwi Browser and keep the companion panel available as an Android overlay.
+## Current repository state
 
-## Technical boundary
-A standalone Android app cannot directly access or execute JavaScript inside another app's browser tab. The APK-to-Kiwi command channel must be designed and tested before claiming that Start/Stop/settings control the page. No browser extension is part of this project.
+- Native Android Gradle project skeleton is in place.
+- Main screen can request overlay permission and open the Galaxy Web URL in Kiwi when Kiwi is installed.
+- Original `galaxypib(5).js` is stored under `app/src/main/assets/galaxypib.js`; the app does not rewrite its game logic.
+- GitHub Actions is configured to build a debug APK and upload it as a workflow artifact.
 
-## Source
-The original `galaxypib(5).js` must be included byte-for-byte as an app asset after its owner-provided file is added to this repository. Do not modify its game logic or license checks.
+## Important implementation status
 
-## Security
-Do not commit license keys, passwords, signing keys, or other secrets.
+The floating HUD and the APK-to-Kiwi JavaScript command channel are **not implemented yet**. Android apps cannot directly call JavaScript functions inside another app's browser tab. A reliable, user-approved injection and command transport mechanism must be implemented and tested before the panel can control the script. Do not treat the current debug build as a functional companion yet.
+
+The project intentionally does not contain a browser extension.
+
+## Build
+
+Pushes to `main` trigger the **Android debug APK** workflow. The generated APK is published as a GitHub Actions artifact.
+
+## Safety and privacy
+
+Do not commit license keys, passwords, signing keys, or personal account data. The original script contains its own licensing behavior; this project does not bypass or alter it.
