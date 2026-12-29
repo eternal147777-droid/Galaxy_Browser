@@ -21,11 +21,11 @@ class MainActivity : Activity() {
             textSize = 24f
         })
         root.addView(TextView(this).apply {
-            text = "\nКомпаньон для Kiwi Browser. Исходный скрипт хранится в приложении без изменения его логики. Связь с JavaScript вкладки пока не подключена."
+            text = "\nАвтопанель для Kiwi Browser. Разрешите показ поверх окон и включите службу наблюдения в настройках специальных возможностей. Панель будет появляться при переходе в Kiwi и скрываться при выходе из него. Запуск JavaScript в самой вкладке пока не подключён."
             textSize = 15f
         })
         root.addView(Button(this).apply {
-            text = "Разрешить плавающее окно"
+            text = "1. Разрешить плавающее окно"
             setOnClickListener {
                 if (!Settings.canDrawOverlays(this@MainActivity)) {
                     startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
@@ -33,7 +33,13 @@ class MainActivity : Activity() {
             }
         })
         root.addView(Button(this).apply {
-            text = "Показать плавающую панель"
+            text = "2. Включить автозапуск для Kiwi"
+            setOnClickListener {
+                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            }
+        })
+        root.addView(Button(this).apply {
+            text = "Показать панель сейчас"
             setOnClickListener {
                 if (Settings.canDrawOverlays(this@MainActivity)) {
                     startService(Intent(this@MainActivity, FloatingPanelService::class.java))
