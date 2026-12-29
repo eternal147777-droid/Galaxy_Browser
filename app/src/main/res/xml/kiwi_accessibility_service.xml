@@ -4,5 +4,4 @@
     android:accessibilityFeedbackType="feedbackGeneric"
     android:notificationTimeout="250"
     android:canRetrieveWindowContent="false"
-    android:description="@string/accessibility_service_description"
-    android:packageNames="com.kiwibrowser.browser" />
+    android:description="@string/accessibility_service_description" />
