@@ -1,0 +1,15 @@
+{
+  "manifest_version": 2,
+  "name": "GalaxyPiB for Galaxy",
+  "version": "0.1.0",
+  "description": "Loads the original GalaxyPiB script on the Galaxy game page.",
+  "permissions": ["https://galaxy.mobstudio.ru/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://galaxy.mobstudio.ru/web/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": ["galaxypib.js"]
+}
